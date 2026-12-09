@@ -1,14 +1,16 @@
 # `orphan-disease-opportunity-mcp` (`v1.6.0`)
 
-[![License: MIT](https://img.shields.io/badge/Code_License-MIT-blue.svg)](./LICENSE)
-[![Data License: CC BY 4.0](https://img.shields.io/badge/Data_License-CC_BY_4.0-emerald.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B%20(Zero%20Deps)-3776AB.svg)](./pyproject.toml)
+[![Hugging Face 1,151+ Downloads](https://img.shields.io/badge/Hugging_Face-1%2C151%2B_Downloads-f59e0b?logo=huggingface)](https://huggingface.co/rare-disease-atlas)
+[![VerifyMCP](https://img.shields.io/badge/VerifyMCP-78%2F100_Remote_%C2%B7_53%2F100_Package-16a34a)](https://verifymcp.io/servers/rare-disease-atlas-orphan-disease-opportunity-mcp/api)
+[![Glama](https://glama.ai/mcp/servers/rare-disease-atlas/orphan-disease-opportunity-mcp/badges/score.svg)](https://glama.ai/mcp/servers/rare-disease-atlas/orphan-disease-opportunity-mcp)
+[![15-Page PDF Paper](https://img.shields.io/badge/Technical_Report-15--Page_PDF_(RDVA--TR--2026--02)-9f1d20)](https://rare-disease-atlas.github.io/paper/paper.pdf)
 [![MCP 2026-07-28](https://img.shields.io/badge/MCP_Protocol-2026--07--28_%7C_2025--11--25-0F766E.svg)](https://registry.modelcontextprotocol.io)
 [![SLSA Provenance](https://img.shields.io/badge/SLSA_Provenance-Attested-16A34A.svg)](https://github.com/rare-disease-atlas/orphan-disease-opportunity-mcp/attestations)
-[![Live Atlas](https://img.shields.io/badge/Live_Atlas-rare--disease--atlas.github.io-4F46E5.svg)](https://rare-disease-atlas.github.io)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B%20(Zero%20Deps)-3776AB.svg)](./pyproject.toml)
+[![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT_%2F_CC_BY_4.0-2563eb.svg)](./LICENSE)
 
 **Open Venture & Translational Opportunity Atlas — Read-Only Model Context Protocol (`MCP 2026-07-28`) Server**  
-**Flagship #1:** Clonal `JAK2 V617F+` Primary Myelofibrosis (`jak2-myelofibrosis`) • **Flagship #2:** Reversible Autoimmune Myelofibrosis & Iron/Hepcidin Axis (`autoimmune-myelofibrosis`) • **Web Dossier:** <https://rare-disease-atlas.github.io>
+**Flagship #1:** Clonal `JAK2 V617F+` Primary Myelofibrosis (`jak2-myelofibrosis`) • **Flagship #2:** Reversible Autoimmune Myelofibrosis & Iron/Hepcidin Axis (`autoimmune-myelofibrosis`) • **Web Dossier:** <https://rare-disease-atlas.github.io> • **Technical Report (`RDVA-TR-2026-02`):** [`paper.pdf`](https://rare-disease-atlas.github.io/paper/paper.pdf)
 
 `mcp-name: io.github.rare-disease-atlas/orphan-disease-opportunity-mcp`
 
@@ -16,9 +18,22 @@ An open, **zero-third-party-dependency**, **100% read-only** Python STDIO + **ze
 
 ---
 
+## Companion Benchmarks & 15-Page Technical Report (`1,151+` HF Downloads)
+
+Live MCP tool-grounding lifts static frontier LLMs from **`0.0%` → `100.0%`** on live Myelofibrosis clinical/PubMed forensics (`bio_delta_live`) and pairs directly with our open benchmark suite documented in **[`RDVA-TR-2026-02` (`paper.pdf`)](https://rare-disease-atlas.github.io/paper/paper.pdf)**:
+
+- **[`MyelofibrosisBench v3.0 (Discovery Edition)`](https://github.com/rare-disease-atlas/myelofibrosis-bench)** — `102` test + `5` dev across `7` HF configs + `4` hidden-key blind experimental tracks (`ChEMBL 2022–2025` out-of-series `JAK2`/`JAK1`/`ACVR1` SAR [`pro+Python ρ = 0.381` vs `0.772` random CV] & Dec-2025 `GSE300470` human MF PBMC RNA-Seq survival [`C-index = 0.7508` vs `MPN24 0.7644`]). Try the **[In-Browser Discovery v3.0 Grader](https://rare-disease-atlas.github.io/benchmarks/leaderboard.html#discovery-grader)**.
+- **[`RareTxBench v2.0`](https://github.com/rare-disease-atlas/rare-tx-bench)** — `152` test + `10` dev across `7` HF configs (`raw_bio_compute`, `bio_delta_live`, `protocol_audit`, `open_frontier`, `MCQ-100`) spanning `20+` orphan diseases & Catastrophic Translational Error Rate (`CTER`). Try the **[6-Trap CTER Quiz](https://rare-disease-atlas.github.io/benchmarks/rare-tx-bench.html#cter-quiz)**.
+- **1-Line Zero-Pip Benchmark Quickstart (`quick_eval.py`):**
+  ```bash
+  curl -sSL https://rare-disease-atlas.github.io/benchmarks/quick_eval.py | python3 - --list
+  ```
+
+---
+
 ## Option A: Zero-Install Remote Streamable HTTP MCP (Cloud & Hosted Agents)
 
-Connect immediately over HTTPS with **zero local installation and zero API keys**:
+Connect immediately over HTTPS with **zero local installation and zero API keys** (**VerifyMCP `78/100` Remote**):
 
 - **Remote MCP Endpoint (`streamable-http`):** `https://api.rare-disease-atlas.workers.dev/mcp`
 - **A2A Peer Agent Card:** `https://rare-disease-atlas.github.io/.well-known/agent.json`
@@ -31,7 +46,7 @@ claude mcp add --transport http orphan-disease-opportunities https://api.rare-di
 
 ## Option B: Instant 1-Command Local STDIO Execution (`uvx` or Attested `.mcpb`)
 
-Run directly from GitHub via [`uvx`](https://docs.astral.sh/uv/) with **zero external runtime dependencies** (pure Python >= 3.10 standard library):
+Run directly from GitHub via [`uvx`](https://docs.astral.sh/uv/) with **zero external runtime dependencies** (pure Python >= 3.10 standard library · **VerifyMCP `53/100` Package**):
 
 ```bash
 uvx --from git+https://github.com/rare-disease-atlas/orphan-disease-opportunity-mcp orphan-disease-opportunity-mcp
@@ -75,7 +90,7 @@ Over 7,000 rare diseases carry **FDA Orphan Drug Act** structural advantages (7-
 1. **Flagship #1 — Clonal `JAK2 V617F+` Primary Myelofibrosis (`jak2-myelofibrosis`):**
    - Single somatic `JAK2 V617F` mutation in the **JH2 pseudokinase** domain drives ~50–60% of Primary Myelofibrosis (`ORPHA:824`, ~15,000–25,000 US patients).
    - All 4 approved Type I `JH1` JAK inhibitors (*ruxolitinib, fedratinib, pacritinib, momelotinib*) inhibit wild-type JAK2 alongside V617F—causing cytopenias, <15% marrow fibrosis reversal, and **11–23 month median survival post-ruxolitinib failure**.
-   - High-conviction wedges: mutant-selective `JH2` allosteric/PROTAC design (`PDB: 6E2Q/8BAK` vs `4FVP`), Type II persistence breakers, mutant `CALR` biologics, spatial marrow pathology surrogates, and no-washout RWE trial matching.
+   - High-conviction wedges: mutant-selective `JH2` allosteric/PROTAC design (`PDB: 4FVQ/4FVR/8BAK`), Type II persistence breakers (`AJ1-11095`), mutant `CALR` biologics (`INCA033989`), spatial marrow pathology surrogates, and no-washout RWE trial matching.
 2. **Flagship #2 — Reversible Autoimmune Myelofibrosis (`autoimmune-myelofibrosis`, *Nature's Positive Control*):**
    - `JAK2/CALR/MPL`-negative lupus/SLE-spectrum marrow fibrosis with dual transfusional + `IL-6 -> hepcidin -> ferroportin` iron block where human `MF-2/MF-3` reticulin fibrosis **physically resolves in 74–80% of patients** on targeted immunomodulation (*Gangat et al., Mayo Clinic 2024*).
 
@@ -108,11 +123,14 @@ Supports **MCP `2026-07-28` (`server/discover`)** and **`2025-11-25` (`initializ
 
 ---
 
-## Verification & Quality Assurance
+## Verification, Security & Contributing
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 test_mcp.py
 ```
+
+- **Security & Responsible Disclosure:** See [`SECURITY.md`](SECURITY.md).
+- **Contributing Guidelines:** See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## License
 
