@@ -1,9 +1,11 @@
 FROM python:3.12-slim
 
 LABEL io.modelcontextprotocol.server.name="io.github.rare-disease-atlas/orphan-disease-opportunity-mcp" \
-      org.opencontainers.image.title="Orphan Disease Opportunity MCP Server" \
-      org.opencontainers.image.description="Zero-dependency MCP server for high-tractability orphan disease startup blueprints, JAK2+ Myelofibrosis biology, non-dilutive grants, and ethical validation." \
+      org.opencontainers.image.title="Orphan Disease Opportunity Atlas MCP Server" \
+      org.opencontainers.image.version="1.6.0" \
+      org.opencontainers.image.description="Zero-dependency, read-only MCP (2026-07-28) server anchored on Paired Flagships Clonal JAK2 V617F+ & Reversible Autoimmune Myelofibrosis + live 7,000-orphan-disease diligence." \
       org.opencontainers.image.url="https://rare-disease-atlas.github.io" \
+      org.opencontainers.image.documentation="https://rare-disease-atlas.github.io/llms.txt" \
       org.opencontainers.image.source="https://github.com/rare-disease-atlas/orphan-disease-opportunity-mcp" \
       org.opencontainers.image.licenses="MIT"
 
