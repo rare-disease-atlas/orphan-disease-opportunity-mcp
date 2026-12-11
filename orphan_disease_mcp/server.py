@@ -34,6 +34,7 @@ from . import __version__
 SERVER_NAME = "orphan-disease-opportunity-mcp"
 SERVER_TITLE = "Orphan Disease Opportunity Atlas MCP"
 DEFAULT_LIVE_URL = "https://api.rare-disease-atlas.workers.dev/opportunities.json"
+TRIALS_URL = "https://clinicaltrials.gov/api/v2/studies"
 CURRENT_PROTOCOL_VERSION = "2026-07-28"
 DEFAULT_PROTOCOL_VERSION = "2025-11-25"
 SUPPORTED_PROTOCOL_VERSIONS = (
@@ -528,6 +529,21 @@ TOOLS_MANIFEST: list[dict[str, Any]] = [
         "annotations": _ANNOTATIONS_LIVE,
         "_meta": _UI_META,
     },
+    {
+        "name": "get_live_clinical_trial",
+        "title": "Get Clinical Trial",
+        "description": "Look up a study by ClinicalTrials.gov identifier.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"nct_id": {"type": "string", "pattern": "^NCT[0-9]{8}$"}},
+            "required": ["nct_id"],
+            "examples": [{"nct_id": "NCT00000001"}],
+            "additionalProperties": False,
+        },
+        "outputSchema": {"type": "object"},
+        "annotations": _ANNOTATIONS_LIVE,
+        "_meta": _UI_META,
+    },
 ]
 
 RESOURCES_MANIFEST: list[dict[str, Any]] = [
@@ -719,6 +735,8 @@ class OrphanDiseaseMCPServer:
                 wet_lab_required=args.get("wet_lab_required"),
                 disease_id=args.get("disease_id", "all"),
             )
+        elif name == "get_live_clinical_trial":
+            payload = self.tool_get_live_clinical_trial(args.get("nct_id"))
         elif name == "get_disease_case_study":
             payload = self.tool_get_disease_case_study(
                 disease_id=args.get("disease_id", "jak2-myelofibrosis")
@@ -803,6 +821,20 @@ class OrphanDiseaseMCPServer:
                 "positive_control": "74-80% human MF-2/MF-3 reticulin resolution on targeted immunomodulation (Gangat et al., Mayo Clinic 2024).",
             },
         }
+
+    def tool_get_live_clinical_trial(self, nct_id: str) -> dict[str, Any]:
+        if not isinstance(nct_id, str) or not re.fullmatch(r"NCT[0-9]{8}", nct_id):
+            return {"error": "Expected NCT followed by eight digits."}
+        if os.environ.get("ATLAS_OFFLINE", "").strip().lower() in ("1", "true", "yes"):
+            return {"error": "ClinicalTrials.gov lookup disabled in offline mode."}
+        try:
+            with urllib.request.urlopen(f"{TRIALS_URL}/{nct_id}", timeout=10) as response:
+                study = json.load(response)
+        except (OSError, ValueError) as exc:
+            return {"error": f"ClinicalTrials.gov lookup failed: {exc}"}
+        if not isinstance(study, dict):
+            return {"error": "Expected a ClinicalTrials.gov study object."}
+        return {"study": study}
 
     def tool_search_founder_opportunities(
         self,

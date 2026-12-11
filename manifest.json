@@ -68,6 +68,10 @@
     {
       "name": "search_any_orphan_indication",
       "description": "Search live OpenTargets, ClinicalTrials.gov v2, and PubMed evidence for any rare disease, benchmarked against JAK2+ & Autoimmune Myelofibrosis."
+    },
+    {
+      "name": "get_live_clinical_trial",
+      "description": "Look up a study by ClinicalTrials.gov identifier."
     }
   ]
 }

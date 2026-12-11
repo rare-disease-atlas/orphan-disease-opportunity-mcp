@@ -37,6 +37,7 @@ import subprocess
 import sys
 import threading
 import unittest
+from unittest.mock import patch
 import urllib.request
 
 try:
@@ -106,7 +107,7 @@ class StdioMCPClient:
 class OrphanDiseaseMCPTestSuite(unittest.TestCase):
     def test_01_schema_quality_token_budget_and_protocol_discover(self) -> None:
         self.assertEqual(__version__, "1.6.0")
-        self.assertEqual(len(TOOLS_MANIFEST), 6)
+        self.assertEqual(len(TOOLS_MANIFEST), 7)
         self.assertEqual(len(RESOURCES_MANIFEST), 6)
 
         canonical_names = [t["name"] for t in TOOLS_MANIFEST]
@@ -119,6 +120,7 @@ class OrphanDiseaseMCPTestSuite(unittest.TestCase):
                 "get_validation_communities",
                 "get_90_day_validation_plan",
                 "search_any_orphan_indication",
+                "get_live_clinical_trial",
             ],
         )
 
@@ -180,7 +182,7 @@ class OrphanDiseaseMCPTestSuite(unittest.TestCase):
             instr_lower = disc["instructions"].lower()
             for forbidden in ("generate", "create", "submit", "delete", "write"):
                 self.assertNotIn(forbidden, instr_lower)
-            self.assertEqual(len(disc["tools"]), 6)
+            self.assertEqual(len(disc["tools"]), 7)
             self.assertEqual(len(disc["resources"]), 6)
 
             # 1b. initialize with 2026-07-28 via _meta
@@ -511,6 +513,35 @@ class OrphanDiseaseMCPTestSuite(unittest.TestCase):
         finally:
             mock_http.shutdown()
             mock_http.server_close()
+
+    def test_get_live_clinical_trial(self) -> None:
+        paths = []
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                paths.append(self.path)
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b'{"protocolSection": {}}')
+
+        server = OrphanDiseaseMCPServer()
+        with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as http:
+            thread = threading.Thread(target=http.serve_forever)
+            thread.start()
+            try:
+                base = f"http://127.0.0.1:{http.server_port}/api/v2/studies"
+                with patch("orphan_disease_mcp.server.TRIALS_URL", base), patch.dict(os.environ, ATLAS_OFFLINE="0"):
+                    call = {"name": "get_live_clinical_trial", "arguments": {"nct_id": "NCT00000001"}}
+                    result = server._handle_tool_call(call)
+                    self.assertEqual(result["structuredContent"], {"study": {"protocolSection": {}}})
+                    with patch.dict(os.environ, ATLAS_OFFLINE="1"):
+                        self.assertTrue(server._handle_tool_call(call)["isError"])
+                    call["arguments"]["nct_id"] = "NCT00000001/extra"
+                    self.assertTrue(server._handle_tool_call(call)["isError"])
+                    self.assertEqual(paths, ["/api/v2/studies/NCT00000001"])
+            finally:
+                http.shutdown()
+                thread.join()
 
     def test_04_streamable_http_transport(self) -> None:
         repo = AtlasRepository(live_url="")
